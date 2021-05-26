@@ -20,7 +20,7 @@ There you go!
 
 ### Methods
 
-`UpdateActive()` - This code is ran specifically is `IsPlaying` is true.
+`UpdateActive()` - This code is ran specifically when is `IsPlaying` is true.
 
 `Initialize()` - Initialize things when `Mod.Load()` is called.
 

@@ -3,7 +3,7 @@ Using this mod is relatively simple- inherit from the `ModAmbience` class and st
 
 ## Properties
 
-`IsPlaying` - A `bool` returning whether the volume of the current `ModAmbience` is greater than `0f`. This is `get` only and not overridable.
+`IsPlaying` - A `bool` returning whether the volume of the current `ModAmbience`'s `Volume` is greater than `0f`. This is `get` only and not overridable.
 
 `Name` - a `string` of what the `ModAmbience`'s name is. Be sure to set this if you want to easily view and debug. This is `get` only and overridable.
 

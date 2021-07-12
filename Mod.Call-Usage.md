@@ -14,8 +14,7 @@ Now that you have this, you can start writing parameters. The `Mod.Call` method 
 Anyway, with this, there are **9** arguments expected in this Mod's Call method.
 
 ```cs
-Mod mod, string path, string name, float maxVolume, float volumeStep, Func<bool> playWhen, Action<ModAmbience> saveAndQuitAction,
-            Action<ModAmbience> initializeAction, Action<ModAmbience> updateActiveAction
+Mod mod, string path, string name, float maxVolume, float volumeStep, Func<bool> playWhen
 ```
 The following are the parameters to `ModAmbience`'s constructor.
 

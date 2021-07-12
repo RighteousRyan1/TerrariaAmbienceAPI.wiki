@@ -1,3 +1,5 @@
+Before we start, do note that `Mod.Call` can be used in case you do not want to make players enable this mod while playing yours. This can be advantageous.
+
 # Adding the Assembly Reference
 In order to be able to add your sounds, you must get the `.dll` file. Click [here](https://cdn.discordapp.com/attachments/743141999846096959/847504410032341032/TerrariaAmbienceAPI.dll) to download it.
 

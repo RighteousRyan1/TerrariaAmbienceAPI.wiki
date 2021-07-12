@@ -1,0 +1,30 @@
+### Note
+Using this cool inter-mod feature called `Mod.Call` can be a great way of not having to depend on this mod and still getting the features you normally would, but in tandem, you also lose features if `TerrariaAmbienceAPI` is not enabled.
+
+# Using the Method
+First off, you have to get an instance of the `TerrariaAmbienceAPI` mod. Do it by writing this. **DO MAKE SURE YOU ARE DOING THIS ALL IN** `Mod.Load`!
+
+`var nameThisAnything = ModLoader.Getmod("TerrariaAmbienceAPI");`
+
+Now that you have this, you can simply just do `nameThisAnything?.Call(`
+Notice the `?` before the `.Call(`. This makes this method only run if `nameThisAnything` is not null, in this case, if `nameThisAnything` is null, the mod is not loaded.
+
+Now that you have this, you can start writing parameters. The `Mod.Call` method expects `params object[]` arguments.
+
+Anyway, with this, there are **9** arguments expected in this Mod's Call method.
+
+```cs
+Mod mod, string path, string name, float maxVolume, float volumeStep, Func<bool> playWhen, Action<ModAmbience> saveAndQuitAction,
+            Action<ModAmbience> initializeAction, Action<ModAmbience> updateActiveAction
+```
+The following are the parameters to `ModAmbience`'s constructor.
+
+- `mod` is the mod associated with the sounds you are inputting. In most cases, since you are using `Mod.Call`, just put `this`.
+- `path` is the path to your ambient track. Do note that your mod's internal name is passed in, for for example, `YourMod/` is prepended before `path`.
+- `name` is the name of this `ModAmbience` track.
+- `maxVolume` is the maximum volume this `ModAmbience`'s ambience track can achieve. Do note that `Main.ambientVolume`/the ambient slider affect this ambience's `volume`. This should always be less than `1f` and more than `0f`, otherwise issues will happen.
+- `volumeStep` is the rate of change in volume depending on when the sound should/should not be playing. This is recommended to be between `0.001f` and `0.01f`. For example: When the sound should be playing, the volume increases by `volumeStep` every tick until the volume is `maxVolume`.
+- `playWhen` is a variable tracking whether or not this ambience track should be playing or not. If you wish to pass in a method for the bool, pass in the method name as `MethodName` in the example -> `new Func<bool>(MethodName)`. For fields, write `new Func<bool>(() => fieldName)`.
+
+##
+That's it! You're ready to go!

@@ -4,7 +4,7 @@ Using this cool inter-mod feature called `Mod.Call` can be a great way of not ha
 # Using the Method
 First off, you have to get an instance of the `TerrariaAmbienceAPI` mod. Do it by writing this. **DO MAKE SURE YOU ARE DOING THIS ALL IN** `Mod.Load`!
 
-`var nameThisAnything = ModLoader.Getmod("TerrariaAmbienceAPI");`
+`var nameThisAnything = ModLoader.GetMod("TerrariaAmbienceAPI");`
 
 Now that you have this, you can simply just do `nameThisAnything?.Call(`
 Notice the `?` before the `.Call(`. This makes this method only run if `nameThisAnything` is not null, in this case, if `nameThisAnything` is null, the mod is not loaded.

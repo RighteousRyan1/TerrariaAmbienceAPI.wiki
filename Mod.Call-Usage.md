@@ -34,7 +34,7 @@ The following are the parameters to `FootstepSound`'s constructor.
 - `Name` is the name of this `FootstepSound`.
 - `StepVolume` is the volume of `style` when the player is walking.
 - `LandVolume` is the volume of `style` when the player lands from a fall.
-- `TileIds` is an array of `int`s representing Tile IDs. For example, providing `new int[] { TileID.Grass, TileID.Dirt }` will only play the `FootstepSound` when the player is walking on any of those tiles.
+- `TileIds` is an array of `int`s representing Tile IDs. For example, providing `new int[] { TileID.Grass, TileID.Dirt }` will only play the `FootstepSound` when the player is walking on either grass or dirt.
 
 ##
 That's it! You're ready to go!

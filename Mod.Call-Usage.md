@@ -18,12 +18,23 @@ Mod mod, string path, string name, float maxVolume, float volumeStep, Func<bool>
 ```
 The following are the parameters to `ModAmbience`'s constructor.
 
-- `mod` is the mod associated with the sounds you are inputting. In most cases, since you are using `Mod.Call`, just put `this`.
-- `path` is the path to your ambient track. Do note that your mod's internal name is passed in, for for example, `YourMod/` is prepended before `path`.
-- `name` is the name of this `ModAmbience` track.
-- `maxVolume` is the maximum volume this `ModAmbience`'s ambience track can achieve. Do note that `Main.ambientVolume`/the ambient slider affect this ambience's `volume`. This should always be less than `1f` and more than `0f`, otherwise issues will happen.
-- `volumeStep` is the rate of change in volume depending on when the sound should/should not be playing. This is recommended to be between `0.001f` and `0.01f`. For example: When the sound should be playing, the volume increases by `volumeStep` every tick until the volume is `maxVolume`.
-- `playWhen` is a variable tracking whether or not this ambience track should be playing or not. If you wish to pass in a method for the bool, pass in the method name as `MethodName` in the example -> `new Func<bool>(MethodName)`. For fields, write `new Func<bool>(() => fieldName)`.
+- `Mod` is the mod associated with the sounds you are inputting. In most cases, since you are using `Mod.Call`, just put `this`.
+- `Path` is the path to your ambient track. Do note that your mod's internal name is passed in, for for example, `YourMod/` is prepended before `path`.
+- `Name` is the name of this `ModAmbience` track.
+- `MaxVolume` is the maximum volume this `ModAmbience`'s ambience track can achieve. Do note that `Main.ambientVolume`/the ambient slider affect this ambience's `volume`. This should always be less than `1f` and more than `0f`, otherwise issues will happen.
+- `VolumeStep` is the rate of change in volume depending on when the sound should/should not be playing. This is recommended to be between `0.001f` and `0.01f`. For example: When the sound should be playing, the volume increases by `volumeStep` every tick until the volume is `maxVolume`.
+- `PlayWhen` is a variable tracking whether or not this ambience track should be playing or not. If you wish to pass in a method for the bool, pass in the method name as `MethodName` in the example -> `new Func<bool>(MethodName)`. For fields, write `new Func<bool>(() => fieldName)`.
+
+---
+
+The following are the parameters to `FootstepSound`'s constructor.
+
+- `Mod` is the mod associated with the sounds you are inputting. In most cases, since you are using `Mod.Call`, just put `this`.
+- `Style` is the `Terraria.Audio.SoundStyle` used with this sound. When the player puts their foot down or lands from being midair, this sound will play depending on whether you are stepping (`stepVol`) or landing (`landVol`).
+- `Name` is the name of this `FootstepSound`.
+- `StepVolume` is the volume of `style` when the player is walking.
+- `LandVolume` is the volume of `style` when the player lands from a fall.
+- `TileIds` is an array of `int`s representing Tile IDs. For example, providing `new int[] { TileID.Grass, TileID.Dirt }` will only play the `FootstepSound` when the player is walking on any of those tiles.
 
 ##
 That's it! You're ready to go!

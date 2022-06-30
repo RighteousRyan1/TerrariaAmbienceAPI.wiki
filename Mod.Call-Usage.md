@@ -11,10 +11,15 @@ Notice the `?` before the `.Call(`. This makes this method only run if `nameThis
 
 Now that you have this, you can start writing parameters. The `Mod.Call` method expects `params object[]` arguments.
 
-Anyway, with this, there are **9** arguments expected in this Mod's Call method.
+Anyway, with this, there are **9** arguments expected in this Mod's Call method and Constructor.
 
+Direct Arguments (for mod dependency, constructor):
 ```cs
 Mod mod, string path, string name, float maxVolume, float volumeStep, Func<bool> playWhen
+```
+`Mod.Call` Argument Order
+```cs
+Path (string), Max Volume (float), Volume Step (float), Playing Parameters (Func<Bool>)
 ```
 The following are the parameters to `ModAmbience`'s constructor.
 
